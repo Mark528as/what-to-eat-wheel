@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>午饭转盘</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">LUNCH DECIDER</p>
+        <h1>午饭转盘</h1>
+        <p class="subtitle">把选择交给一点运气，今天吃什么现在决定。</p>
+      </div>
+      <div class="date-badge"><span id="todayLabel"></span><strong>午餐计划</strong></div>
+    </header>
+    <section class="workspace">
+      <section class="wheel-panel">
+        <div class="pointer"></div>
+        <div class="wheel-wrap"><canvas id="wheel" width="560" height="560" aria-label="菜单转盘"></canvas><div class="wheel-center">午饭<br><span>吃什么</span></div></div>
+        <p id="wheelHint" class="wheel-hint">从菜单中选一个答案。</p>
+        <button id="spinButton" class="spin-button" type="button"><span>↻</span>开始决定</button>
+        <div id="result" class="result" aria-live="polite"></div>
+      </section>
+      <aside class="menu-panel">
+        <div class="panel-heading"><div><p class="eyebrow">MY MENU</p><h2>菜单选项</h2></div><span id="menuCount" class="count">0 项</span></div>
+        <form id="menuForm" class="add-form"><label for="foodInput">加入一道想吃的菜</label><div class="input-row"><input id="foodInput" maxlength="30" placeholder="例如：麻辣烫" autocomplete="off"><button type="submit" aria-label="添加菜单">+</button></div><p id="formMessage" class="form-message" role="alert"></p></form>
+        <div id="menuList" class="menu-list"></div>
+        <div class="panel-footer"><span>自动保存在本地</span><button id="clearButton" class="text-button" type="button">清空菜单</button></div>
+      </aside>
+    </section>
+    <footer>数据仅保存在当前浏览器 · 菜单可随时调整</footer>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
